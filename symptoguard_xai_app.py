@@ -35,9 +35,12 @@ warnings.filterwarnings("ignore")
 # ─────────────────────────────────────────────
 #  CONFIG — UPDATE THESE PATHS
 # ─────────────────────────────────────────────
-MODEL_PATH = r"F:\best_nb_model.pkl"       # BernoulliNB tuned model
-LE_PATH    = r"F:\label_encoder.pkl"       # LabelEncoder
-DATA_PATH  = r"F:\100_Disease.csv"         # Dataset (for symptom column names)
+# Paths — works on both local Windows and Streamlit Cloud
+from pathlib import Path
+BASE_DIR   = Path(__file__).parent
+MODEL_PATH = BASE_DIR / "best_nb_model.pkl"
+LE_PATH    = BASE_DIR / "label_encoder.pkl"
+DATA_PATH  = BASE_DIR / "100_Disease.csv"
 
 # ─────────────────────────────────────────────
 #  PAGE CONFIG
